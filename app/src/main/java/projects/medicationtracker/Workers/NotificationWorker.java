@@ -7,7 +7,6 @@ import static projects.medicationtracker.Utils.NotificationUtils.GROUP_KEY;
 import static projects.medicationtracker.Utils.NotificationUtils.MEDICATION_ID;
 import static projects.medicationtracker.Utils.NotificationUtils.MESSAGE;
 import static projects.medicationtracker.Utils.NotificationUtils.NOTIFICATION_ID;
-import static projects.medicationtracker.Utils.NotificationUtils.isMedicationDone;
 
 import android.annotation.SuppressLint;
 import android.app.Notification;
@@ -26,7 +25,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 
 import projects.medicationtracker.Helpers.NativeDbHelper;
@@ -200,10 +198,14 @@ public class NotificationWorker extends Worker {
         deletedIntent.putExtra(NOTIFICATION_ID, notificationId);
         deletedIntent.putExtra(DOSE_TIME, doseTime);
 
+        // PendingIntent identity is request code + intent action/data/type/class/categories;
+        // extras are NOT part of it. The notification ID is used as the request code so each
+        // reminder's buttons keep their own extras instead of sharing one PendingIntent whose
+        // extras FLAG_UPDATE_CURRENT would overwrite with the last-built reminder's values.
         PendingIntent markAsTakenPendingIntent =
                 PendingIntent.getBroadcast(
                         context,
-                        0,
+                        (int) notificationId,
                         markTakenIntent,
                         SDK_INT >= Build.VERSION_CODES.S ?
                                 PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
@@ -213,7 +215,7 @@ public class NotificationWorker extends Worker {
         PendingIntent snoozePendingIntent =
                 PendingIntent.getBroadcast(
                         context,
-                        0,
+                        (int) notificationId,
                         snoozeIntent,
                         SDK_INT >= Build.VERSION_CODES.S ?
                                 PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
@@ -223,7 +225,7 @@ public class NotificationWorker extends Worker {
         PendingIntent deleteIntent =
                 PendingIntent.getBroadcast(
                         context,
-                        0,
+                        (int) notificationId,
                         deletedIntent,
                         SDK_INT >= Build.VERSION_CODES.S ?
                                 PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
@@ -301,7 +303,7 @@ public class NotificationWorker extends Worker {
 
         return PendingIntent.getBroadcast(
                 context,
-                0,
+                (int) notificationId,
                 takeAllIntent,
                 SDK_INT >= Build.VERSION_CODES.S ?
                         PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT

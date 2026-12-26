@@ -218,6 +218,14 @@ public class MyMedications extends BaseActivity {
         });
     }
 
+    @Override
+    protected void onDestroy() {
+        if (javaDb != null) {
+            javaDb.close();
+        }
+        super.onDestroy();
+    }
+
     /**
      * Determines which button was selected
      *
