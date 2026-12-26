@@ -95,6 +95,7 @@ public class MyMedicationsFragment extends Fragment {
     private void insertMedicationData(Medication medication, View v) {
         DBHelper db = new DBHelper(getContext());
         LocalTime[] times = db.getMedicationTimes(medication.getId());
+        db.close();
         LocalDateTime[] dateTimes = new LocalDateTime[times.length];
         LinearLayout barrier = v.findViewById(R.id.barrier);
         LinearLayout barrier1 = v.findViewById(R.id.barrier1);

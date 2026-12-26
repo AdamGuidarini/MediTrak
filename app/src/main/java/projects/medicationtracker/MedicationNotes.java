@@ -54,6 +54,12 @@ public class MedicationNotes extends BaseActivity implements IDialogCloseListene
         setCards();
     }
 
+    @Override
+    protected void onDestroy() {
+        db.close();
+        super.onDestroy();
+    }
+
     /**
      * Creates options menu
      *

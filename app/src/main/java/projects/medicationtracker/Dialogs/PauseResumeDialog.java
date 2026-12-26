@@ -99,4 +99,12 @@ public class PauseResumeDialog extends DialogFragment {
 
         return builder.create();
     }
+
+    @Override
+    public void onDestroyView() {
+        if (db != null) {
+            db.close();
+        }
+        super.onDestroyView();
+    }
 }

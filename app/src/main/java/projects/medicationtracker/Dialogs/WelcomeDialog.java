@@ -51,4 +51,12 @@ public class WelcomeDialog extends DialogFragment {
 
         return dialog;
     }
+
+    @Override
+    public void onDestroyView() {
+        if (db != null) {
+            db.close();
+        }
+        super.onDestroyView();
+    }
 }

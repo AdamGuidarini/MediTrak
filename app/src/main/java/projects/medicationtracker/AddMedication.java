@@ -172,6 +172,12 @@ public class AddMedication extends BaseActivity implements IDialogCloseListener 
         buildViews();
     }
 
+    @Override
+    protected void onDestroy() {
+        db.close();
+        super.onDestroy();
+    }
+
     /**
      * Creates options menu for activity
      *

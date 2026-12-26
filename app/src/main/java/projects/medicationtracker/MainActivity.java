@@ -180,6 +180,12 @@ public class MainActivity extends projects.medicationtracker.BaseActivity implem
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        db.close();
+        super.onDestroy();
+    }
+
     /**
      * Creates option menu
      *

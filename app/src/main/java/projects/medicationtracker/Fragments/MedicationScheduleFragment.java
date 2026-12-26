@@ -168,6 +168,14 @@ public class MedicationScheduleFragment extends Fragment implements IDialogClose
         return rootView;
     }
 
+    @Override
+    public void onDestroyView() {
+        if (db != null) {
+            db.close();
+        }
+        super.onDestroyView();
+    }
+
     /**
      * Creates a list of the medications for the current given day in places them in the fragment
      */
