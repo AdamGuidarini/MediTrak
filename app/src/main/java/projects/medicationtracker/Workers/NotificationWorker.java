@@ -303,7 +303,7 @@ public class NotificationWorker extends Worker {
 
         return PendingIntent.getBroadcast(
                 context,
-                0,
+                (int) notificationId,
                 takeAllIntent,
                 SDK_INT >= Build.VERSION_CODES.S ?
                         PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
