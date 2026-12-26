@@ -194,6 +194,12 @@ public class Settings extends BaseActivity implements IDialogCloseListener {
         });
     }
 
+    @Override
+    protected void onDestroy() {
+        db.close();
+        super.onDestroy();
+    }
+
     /**
      * Determines which button was selected
      *
