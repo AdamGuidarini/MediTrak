@@ -13,12 +13,12 @@ RUN mkdir -p ${ANDROID_HOME}/cmdline-tools \
     && mv ${ANDROID_HOME}/cmdline-tools/cmdline-tools ${ANDROID_HOME}/cmdline-tools/latest \
     && rm /tmp/tools.zip
 
-RUN sdkmanager "ndk;28.2.13676358"
+RUN sdkmanager "ndk;27.0.12077973"
 
 RUN yes | sdkmanager --licenses > /dev/null \
     && sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-RUN sdkmanager "ndk;28.2.13676358"
+RUN sdkmanager "ndk;27.0.12077973"
 RUN sdkmanager "cmake;3.22.1"
 
 WORKDIR /project
